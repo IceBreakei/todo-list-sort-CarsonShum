@@ -104,3 +104,16 @@ function displayTasks(taskArray = toDoListItems) {
     }
 }
 
+const sortTasksButton = document.getElementById("sortTasks");
+let sortAscending = true;
+sortTasksButton.addEventListener("click", () => {
+const sortedTasks = [...toDoListItems].sort((a, b) => {
+if (sortAscending) {
+return a.localeCompare(b);
+}
+return b.localeCompare(a);
+});
+sortTasksButton.value = sortAscending ? "Sort Z–A" : "Sort A–Z";
+sortAscending = !sortAscending;
+displayTasks(sortedTasks);
+});
